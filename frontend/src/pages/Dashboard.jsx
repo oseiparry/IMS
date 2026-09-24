@@ -264,62 +264,84 @@ function Dashboard() {
         </div>
       )}
 
-      {/* Main Grid: Weekly Trend & Recent Sales */}
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1.2fr', gap: '24px' }}>
-        <div className="card">
-          <div className="card-header">
+{/* Main Grid: Weekly Trend & Recent Sales (Compact Equal Height) */}
+      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1.2fr', gap: '24px', alignItems: 'stretch' }}>
+        
+        {/* Left Card: Weekly Sales Trend */}
+        <div className="card" style={{ marginBottom: 0, display: 'flex', flexDirection: 'column' }}>
+          <div className="card-header" style={{ marginBottom: '12px' }}>
             <h3 className="card-title">Weekly Sales Trend</h3>
-            <select className="form-select" style={{ width: 'auto', padding: '6px 12px', fontSize: '0.8rem' }}>
+            <select className="form-select" style={{ width: 'auto', padding: '4px 8px', fontSize: '0.78rem' }}>
               <option>This Week</option>
             </select>
           </div>
-          <ResponsiveContainer width="100%" height={280}>
-            <LineChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-              <XAxis dataKey="date" tick={{ fontSize: 12, fill: '#64748b' }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fontSize: 12, fill: '#64748b' }} axisLine={false} tickLine={false} />
-              <Tooltip contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)' }} />
-              <Line type="monotone" dataKey="revenue" stroke="#0d9488" strokeWidth={3} dot={false} />
-              <Line type="monotone" dataKey="profit" stroke="#3b82f6" strokeWidth={3} dot={false} />
-            </LineChart>
-          </ResponsiveContainer>
+          <div style={{ flex: 1, minHeight: '260px' }}>
+            <ResponsiveContainer width="100%" height={260}>
+              <LineChart data={chartData}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
+                <Tooltip contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)', fontSize: '0.8rem' }} />
+                <Line type="monotone" dataKey="revenue" stroke="#0d9488" strokeWidth={3} dot={false} />
+                <Line type="monotone" dataKey="profit" stroke="#3b82f6" strokeWidth={3} dot={false} />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
         </div>
 
-        <div className="card">
-          <div className="card-header">
+        {/* Right Card: Recent Sales (Compact Fit to Match Height) */}
+        <div className="card" style={{ marginBottom: 0, display: 'flex', flexDirection: 'column' }}>
+          <div className="card-header" style={{ marginBottom: '12px' }}>
             <h3 className="card-title">Recent Sales</h3>
-            <button className="btn btn-secondary btn-sm" onClick={() => navigate('/sales')} style={{ fontSize: '0.75rem', padding: '4px 10px', background: 'transparent', border: 'none', color: 'var(--primary-teal)' }}>View All →</button>
+            <button 
+              className="btn btn-secondary btn-sm" 
+              onClick={() => navigate('/sales')} 
+              style={{ fontSize: '0.75rem', padding: '2px 6px', background: 'transparent', border: 'none', color: 'var(--primary-teal)' }}
+            >
+              View All →
+            </button>
           </div>
-          <div className="table-container">
-            <table className="table">
+          <div className="table-container" style={{ flex: 1, overflow: 'hidden' }}>
+            <table className="table" style={{ fontSize: '0.78rem' }}>
               <thead>
                 <tr>
-                  <th>ID</th>
-                  <th>Total</th>
-                  <th>Time</th>
-                  <th>Status</th>
+                  <th style={{ padding: '6px 8px', fontSize: '0.7rem' }}>ID</th>
+                  <th style={{ padding: '6px 8px', fontSize: '0.7rem' }}>Total</th>
+                  <th style={{ padding: '6px 8px', fontSize: '0.7rem' }}>Time</th>
+                  <th style={{ padding: '6px 8px', fontSize: '0.7rem' }}>Status</th>
                 </tr>
               </thead>
               <tbody>
                 {recentSales.map((sale) => (
                   <tr key={sale.id || sale.sale_id}>
-                    <td><strong>#{sale.sale_id || sale.id}</strong></td>
-                    <td>GH₵{parseFloat(sale.total_amount).toFixed(2)}</td>
-                    <td style={{ color: 'var(--text-muted)' }}>
+                    <td style={{ padding: '11px 13px', whiteSpace: 'nowrap' }}>
+                      <strong style={{ fontSize: '0.75rem' }}>#{sale.sale_id || sale.id}</strong>
+                    </td>
+                    <td style={{ padding: '6px 8px', whiteSpace: 'nowrap' }}>
+                      GH₵{parseFloat(sale.total_amount).toFixed(2)}
+                    </td>
+                    <td style={{ padding: '6px 8px', color: 'var(--text-muted)', fontSize: '0.75rem', whiteSpace: 'nowrap' }}>
                       {new Date(sale.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </td>
-                    <td><span className="badge badge-success">Completed</span></td>
+                    <td style={{ padding: '6px 8px' }}>
+                      <span className="badge badge-success" style={{ padding: '2px 6px', fontSize: '0.68rem' }}>
+                        Completed
+                      </span>
+                    </td>
                   </tr>
                 ))}
                 {recentSales.length === 0 && (
                   <tr>
-                    <td colSpan="4" style={{ textAlign: 'center', padding: '32px', color: 'var(--text-muted)' }}>No recent sales.</td>
+                    <td colSpan="4" style={{ textAlign: 'center', padding: '24px', color: 'var(--text-muted)' }}>
+                      No recent sales.
+                    </td>
                   </tr>
                 )}
               </tbody>
             </table>
           </div>
         </div>
+
       </div>
 
       {/* Historical Summaries */}

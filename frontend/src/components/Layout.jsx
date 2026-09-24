@@ -114,9 +114,9 @@ function Layout({ children }) {
         <div className="sidebar-footer">
           <div className="system-status">
             <span className="status-dot"></span>
-            <span>System Online</span>
+            <span>version 1.1</span>
           </div>
-          <div>SMH Welfare Management v1.0</div>
+          <div>Powered by kojoparry</div>
         </div>
       </aside>
 
